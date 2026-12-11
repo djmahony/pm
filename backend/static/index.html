@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hello World</title>
+</head>
+<body>
+  <h1>Hello World</h1>
+  <p id="api">Calling API...</p>
+  <script>
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById("api").textContent = "API status: " + data.status;
+      });
+  </script>
+</body>
+</html>
